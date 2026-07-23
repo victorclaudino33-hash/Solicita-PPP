@@ -6,20 +6,24 @@
 <title>Painel RH/SESMT — Portal PPP</title>
 <style>
   :root{
-    --black:#0c0c0c;
-    --charcoal:#1a1a1a;
-    --charcoal-2:#242424;
-    --gray-mid:#6b6b6b;
-    --gray-line:#3a3a3a;
-    --gray-bg:#e9e9e7;
-    --gray-panel:#f5f5f3;
+    --black:#0b0b0b;
+    --charcoal:#191717;
+    --charcoal-2:#221f1f;
+    --gray-mid:#726c6c;
+    --gray-line:#3a3535;
+    --gray-bg:#eae7e1;
+    --gray-panel:#f6f4f0;
+    --paper-line:#dcd8d0;
     --red:#c2172a;
     --red-deep:#8e0f1e;
     --red-glow:#ff4d5e;
-    --white:#f7f7f5;
-    --ok:#3d8a53;
-    --warn:#c2861a;
-    --pending:#8a8a8a;
+    --maroon:#5c1220;
+    --maroon-glow:#a83a4a;
+    --white:#f7f6f3;
+    --ok:#2f7a49;
+    --ok-deep:#1f5c36;
+    --warn:#b8811d;
+    --pending:#8a8478;
     --radius:3px;
     --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --display:'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -32,13 +36,15 @@
   body{margin:0;background:var(--gray-bg);font-family:var(--sans);color:var(--black);-webkit-font-smoothing:antialiased;}
   ::selection{background:var(--red);color:#fff;}
   .hidden{display:none !important;}
+  button{font-family:var(--sans);}
 
+  /* ============ TOPBAR ============ */
   #topbar{
     background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:space-between;
     padding:0 20px;height:58px;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:50;
   }
   #topbar .brand{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:0.02em;display:flex;align-items:center;gap:9px;}
-  #topbar .brand .dot{width:9px;height:9px;background:var(--red);border-radius:50%;display:inline-block;}
+  #topbar .brand .dot{width:9px;height:9px;background:var(--red);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(194,23,42,0.25);}
   #topbar .brand .total-badge{
     font-family:var(--mono);font-size:11px;background:var(--charcoal);border:1px solid var(--gray-line);
     color:var(--gray-mid);padding:3px 9px;border-radius:12px;margin-left:6px;
@@ -46,37 +52,54 @@
   #topbar .user-info{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--gray-mid);}
   #topbar .user-email{color:var(--white);font-weight:500;}
   #topbar .role-tag{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--red-glow);border:1px solid var(--red);padding:3px 8px;border-radius:var(--radius);}
-  .top-btn{background:transparent;border:1px solid var(--gray-line);color:var(--gray-mid);padding:7px 14px;font-size:12px;border-radius:var(--radius);cursor:pointer;font-family:var(--sans);}
+  .top-btn{background:transparent;border:1px solid var(--gray-line);color:var(--gray-mid);padding:7px 14px;font-size:12px;border-radius:var(--radius);cursor:pointer;}
   .top-btn:hover{border-color:var(--red);color:var(--red-glow);}
 
   /* ============ LOGIN ============ */
   #loginScreen{
     min-height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg, var(--black) 0%, var(--charcoal) 55%, var(--black) 100%);padding:20px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(194,23,42,0.10), transparent 40%),
+      linear-gradient(135deg, var(--black) 0%, var(--charcoal) 55%, var(--black) 100%);
+    padding:20px;
   }
-  .login-card{width:100%;max-width:400px;background:var(--charcoal-2);border:1px solid var(--gray-line);border-top:4px solid var(--red);border-radius:var(--radius);padding:34px 30px;color:var(--white);}
-  .login-card h1{font-family:var(--display);font-size:25px;font-weight:700;margin:0 0 4px;}
+  .login-card{width:100%;max-width:400px;background:var(--charcoal-2);border:1px solid var(--gray-line);border-top:4px solid var(--red);border-radius:var(--radius);padding:34px 30px;color:var(--white);box-shadow:0 30px 60px rgba(0,0,0,0.35);}
+  .login-card .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--red-glow);margin:0 0 8px;}
+  .login-card h1{font-family:var(--display);font-size:26px;font-weight:700;margin:0 0 4px;letter-spacing:0.01em;}
   .login-card .sub{font-size:13px;color:var(--gray-mid);margin:0 0 22px;line-height:1.5;}
   .field{margin-bottom:16px;}
   .field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray-mid);margin-bottom:6px;font-weight:600;}
   .field input, .field select, .field textarea{width:100%;padding:11px 12px;border-radius:var(--radius);font-family:var(--sans);font-size:14px;}
   .login-card .field input{background:var(--black);border:1px solid var(--gray-line);color:var(--white);}
   .login-card .field input:focus{outline:none;border-color:var(--red);}
-  .login-btn{width:100%;background:var(--red);color:#fff;border:none;padding:13px;font-weight:700;font-size:14px;border-radius:var(--radius);cursor:pointer;letter-spacing:0.02em;margin-top:4px;}
+  .login-btn{width:100%;background:var(--red);color:#fff;border:none;padding:13px;font-weight:700;font-size:14px;border-radius:var(--radius);cursor:pointer;letter-spacing:0.02em;margin-top:4px;transition:background .12s;}
   .login-btn:hover{background:var(--red-deep);}
   .toggle-mode{text-align:center;margin-top:16px;font-size:13px;color:var(--gray-mid);}
   .toggle-mode a{color:var(--red-glow);cursor:pointer;text-decoration:none;font-weight:600;}
   .toggle-mode a:hover{text-decoration:underline;}
   #loginError, #loginSuccess{font-size:12px;padding:9px 12px;border-radius:var(--radius);margin-bottom:16px;display:none;font-family:var(--mono);}
   #loginError{background:rgba(194,23,42,0.15);border:1px solid var(--red);color:var(--red-glow);}
-  #loginSuccess{background:rgba(61,138,83,0.15);border:1px solid var(--ok);color:#7fd99a;}
+  #loginSuccess{background:rgba(47,122,73,0.15);border:1px solid var(--ok);color:#7fd99a;}
   .back-to-public{text-align:center;margin-top:16px;}
   .back-to-public a{color:var(--gray-mid);font-size:12px;cursor:pointer;text-decoration:underline;}
 
   /* ============ DASHBOARD SHELL ============ */
-  #dashboard{padding:24px 28px 60px;}
-  h2.page-title{font-family:var(--display);font-size:24px;font-weight:700;margin:0 0 4px;color:var(--black);}
-  p.page-sub{font-size:13px;color:var(--gray-mid);margin:0 0 20px;line-height:1.5;}
+  #dashboard{padding:24px 28px 60px;max-width:1600px;margin:0 auto;}
+  .page-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:18px;}
+  h2.page-title{font-family:var(--display);font-size:26px;font-weight:700;margin:0 0 4px;color:var(--black);}
+  p.page-sub{font-size:13px;color:var(--gray-mid);margin:0;line-height:1.5;}
+
+  /* stats bar: composed progress strip across statuses */
+  #statsBar{background:#fff;border:1px solid var(--paper-line);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;}
+  #statsBar .stats-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;}
+  #statsBar .stats-total{font-family:var(--display);font-size:15px;font-weight:700;}
+  #statsBar .stats-total b{font-family:var(--mono);color:var(--red-deep);}
+  #statsBar .stats-strip{display:flex;height:9px;border-radius:6px;overflow:hidden;background:var(--gray-bg);}
+  #statsBar .stats-seg{transition:width .35s ease;}
+  #statsBar .stats-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:12px;color:var(--gray-mid);}
+  #statsBar .stats-legend span{display:inline-flex;align-items:center;gap:6px;}
+  #statsBar .swatch{width:9px;height:9px;border-radius:2px;display:inline-block;}
+  #statsBar .stats-legend b{color:var(--black);font-family:var(--mono);}
 
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center;}
   .toolbar input[type="text"]{flex:1;min-width:200px;padding:10px 12px;border:1px solid #cfcfcc;border-radius:var(--radius);font-family:var(--sans);font-size:13px;background:#fff;}
@@ -88,25 +111,30 @@
   .toolbar button.export-btn:hover{background:var(--charcoal);}
 
   /* ============ KANBAN ============ */
-  #kanban{display:grid;grid-template-columns:repeat(4, minmax(260px, 1fr));gap:16px;align-items:start;}
+  #kanban{display:grid;grid-template-columns:repeat(5, minmax(230px, 1fr));gap:14px;align-items:start;}
   .kanban-col{background:var(--gray-panel);border:1px solid #d8d8d5;border-radius:var(--radius);display:flex;flex-direction:column;min-height:200px;}
-  .kanban-col-head{padding:14px 16px 12px;border-bottom:2px solid var(--black);display:flex;align-items:center;justify-content:space-between;}
-  .kanban-col-head .title{font-family:var(--display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:0.02em;}
+  .kanban-col-head{padding:13px 14px 11px;border-bottom:2px solid var(--black);display:flex;align-items:center;justify-content:space-between;}
+  .kanban-col-head .title{font-family:var(--display);font-weight:700;font-size:14.5px;text-transform:uppercase;letter-spacing:0.02em;}
   .kanban-col-head .count{font-family:var(--mono);font-size:12px;background:var(--black);color:#fff;padding:2px 8px;border-radius:12px;min-width:20px;text-align:center;}
   .kanban-col[data-status="recebido"] .kanban-col-head{border-bottom-color:var(--pending);}
   .kanban-col[data-status="triagem"] .kanban-col-head{border-bottom-color:var(--red);}
   .kanban-col[data-status="emissao"] .kanban-col-head{border-bottom-color:var(--warn);}
   .kanban-col[data-status="concluido"] .kanban-col-head{border-bottom-color:var(--ok);}
+  .kanban-col[data-status="negado"] .kanban-col-head{border-bottom-color:var(--maroon);}
+  .kanban-col[data-status="negado"]{background:#f3ecec;}
 
   .kanban-col-body{padding:10px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:80px;transition:background .12s;}
   .kanban-col-body.drag-over{background:rgba(194,23,42,0.08);}
   .kanban-col-empty{text-align:center;color:var(--gray-mid);font-size:12px;padding:24px 8px;}
 
   .kcard{
+    position:relative;overflow:hidden;
     background:#fff;border:1px solid #d8d8d5;border-left:4px solid var(--gray-mid);border-radius:var(--radius);
     padding:13px 14px;cursor:grab;font-size:13px;box-shadow:0 1px 2px rgba(0,0,0,0.04);
     transition:box-shadow .15s, transform .1s;
+    animation:cardIn .22s ease both;
   }
+  @keyframes cardIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
   .kcard:hover{box-shadow:0 5px 16px rgba(0,0,0,0.12);transform:translateY(-1px);}
   .kcard.dragging{opacity:0.4;}
   .kcard.stale{border-left-color:var(--red) !important;background:#fff9f9;}
@@ -114,17 +142,29 @@
   .kanban-col[data-status="triagem"] .kcard{border-left-color:var(--red);}
   .kanban-col[data-status="emissao"] .kcard{border-left-color:var(--warn);}
   .kanban-col[data-status="concluido"] .kcard{border-left-color:var(--ok);}
+  .kanban-col[data-status="negado"] .kcard{border-left-color:var(--maroon);}
+
+  /* rubber-stamp signature element for terminal states */
+  .stamp{
+    position:absolute;top:8px;right:-26px;transform:rotate(28deg);
+    font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:0.12em;
+    padding:2.5px 30px;border:1.5px solid; border-radius:2px;opacity:0.85;pointer-events:none;
+  }
+  .stamp.ok{color:var(--ok-deep);border-color:var(--ok-deep);}
+  .stamp.deny{color:var(--maroon);border-color:var(--maroon);}
 
   .kcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px;}
   .kcard .proto{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--black);}
   .kcard .nome{font-weight:600;margin-bottom:3px;}
   .kcard .meta{color:var(--gray-mid);font-size:11.5px;line-height:1.5;}
   .kcard .motivo-tag{display:inline-block;margin-top:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:0.03em;color:var(--gray-mid);background:var(--gray-bg);padding:3px 8px;border-radius:10px;}
+  .kcard .deny-reason{margin-top:8px;font-size:11.5px;color:var(--maroon);background:#f6e9ea;border:1px solid #e3c9cb;border-radius:var(--radius);padding:6px 8px;line-height:1.4;}
   .kcard .stale-tag{display:inline-flex;align-items:center;gap:4px;margin-top:8px;margin-left:6px;font-size:10.5px;font-weight:700;color:var(--red-deep);}
   .kcard .note-flag{color:var(--warn);font-size:12px;}
   .kcard .quick-actions{display:flex;gap:6px;margin-top:10px;}
-  .kcard .quick-actions button{flex:1;font-size:10.5px;padding:5px 4px;border:1px solid #d8d8d5;background:#fafafa;border-radius:var(--radius);cursor:pointer;color:var(--gray-mid);font-family:var(--sans);}
+  .kcard .quick-actions button{flex:1;font-size:10.5px;padding:5px 4px;border:1px solid #d8d8d5;background:#fafafa;border-radius:var(--radius);cursor:pointer;color:var(--gray-mid);}
   .kcard .quick-actions button:hover{border-color:var(--red);color:var(--red-deep);}
+  .kcard .quick-actions button.danger:hover{border-color:var(--maroon);color:var(--maroon);}
   .kcard .quick-actions button:disabled{opacity:0.3;cursor:default;}
   .kcard .quick-actions button:disabled:hover{border-color:#d8d8d5;color:var(--gray-mid);}
 
@@ -140,16 +180,16 @@
 
   /* ============ MODAL DE DETALHES ============ */
   #modalOverlay{
-    position:fixed;inset:0;background:rgba(12,12,12,0.55);display:flex;align-items:center;justify-content:center;
+    position:fixed;inset:0;background:rgba(11,11,11,0.6);display:flex;align-items:center;justify-content:center;
     z-index:200;padding:20px;animation:fadeIn .15s ease;
   }
   @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
   .modal{
-    background:#fff;border-radius:var(--radius);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+    background:#fff;border-radius:var(--radius);width:100%;max-width:540px;max-height:90vh;overflow-y:auto;
     border-top:4px solid var(--red);animation:modalIn .18s ease;
   }
   @keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(0.98);}to{opacity:1;transform:translateY(0) scale(1);}}
-  .modal-head{padding:22px 24px 14px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #eee;}
+  .modal-head{padding:22px 24px 14px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed #ddd;position:relative;}
   .modal-head .proto{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--red-deep);}
   .modal-head .nome{font-family:var(--display);font-size:22px;font-weight:700;margin-top:2px;}
   .modal-close{background:none;border:none;font-size:20px;color:var(--gray-mid);cursor:pointer;line-height:1;padding:4px;}
@@ -164,14 +204,20 @@
   .modal-field select, .modal-field textarea{
     width:100%;padding:10px 12px;border:1px solid #cfcfcc;border-radius:var(--radius);font-family:var(--sans);font-size:13px;
   }
-  .modal-field textarea{resize:vertical;min-height:80px;}
+  .modal-field textarea{resize:vertical;min-height:70px;}
   .modal-field select:focus, .modal-field textarea:focus{outline:none;border-color:var(--red);}
-  .modal-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:6px;}
+  #denyReasonField{border:1px solid #e3c9cb;background:#fbf3f3;border-radius:var(--radius);padding:12px;margin-bottom:16px;}
+  #denyReasonField label{color:var(--maroon);}
+  .modal-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;border-top:1px solid #eee;margin-top:4px;padding-top:16px;}
+  .modal-actions-right{display:flex;gap:10px;}
   .modal-actions button{border:none;padding:10px 20px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;}
   .btn-save{background:var(--red);color:#fff;}
   .btn-save:hover{background:var(--red-deep);}
   .btn-cancel{background:transparent;border:1px solid #d8d8d5 !important;color:var(--gray-mid);}
   .btn-cancel:hover{border-color:var(--gray-mid) !important;}
+  .btn-delete{background:transparent;border:1px solid var(--maroon) !important;color:var(--maroon);}
+  .btn-delete:hover{background:var(--maroon);color:#fff;}
+  .btn-delete.confirming{background:var(--maroon);color:#fff;}
 
   #toastContainer{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:10px;max-width:340px;}
   .toast{background:var(--black);color:var(--white);border-left:4px solid var(--red);border-radius:var(--radius);padding:13px 16px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.25);animation:toastIn .2s ease;display:flex;align-items:flex-start;gap:10px;}
@@ -183,13 +229,18 @@
   @keyframes toastIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
   @keyframes toastOut{to{opacity:0;transform:translateX(20px);}}
 
-  @media (max-width:1000px){ #kanban{grid-template-columns:1fr 1fr;} }
+  @media (max-width:1300px){ #kanban{grid-template-columns:repeat(3, 1fr);} }
+  @media (max-width:760px){ #kanban{grid-template-columns:1fr 1fr;} }
   @media (max-width:640px){
     #kanban{grid-template-columns:1fr;}
     #dashboard{padding:18px 14px 50px;}
     .toolbar{flex-direction:column;align-items:stretch;}
     #toastContainer{left:16px;right:16px;max-width:none;bottom:16px;}
     .modal-row{flex-direction:column;gap:10px;}
+    #statsBar .stats-legend{gap:10px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important;transition-duration:0.001ms !important;}
   }
 </style>
 </head>
@@ -203,6 +254,7 @@
 <!-- ===================== LOGIN ===================== -->
 <div id="loginScreen">
   <div class="login-card">
+    <p class="eyebrow">Acesso restrito</p>
     <h1 id="loginTitle">Acesso RH/SESMT</h1>
     <p class="sub" id="loginSub">Login restrito à equipe responsável pela triagem e emissão do PPP.</p>
     <div id="loginError"></div>
@@ -237,8 +289,20 @@
 
 <!-- ===================== DASHBOARD ===================== -->
 <div id="dashboard" class="hidden">
-  <h2 class="page-title">Painel RH / SESMT</h2>
-  <p class="page-sub">Arraste os cards entre colunas, ou clique num card para ver detalhes, atribuir responsável e adicionar notas.</p>
+  <div class="page-head">
+    <div>
+      <h2 class="page-title">Painel RH / SESMT</h2>
+      <p class="page-sub">Arraste os cards entre colunas, ou clique num card para ver detalhes, atribuir responsável, negar ou excluir.</p>
+    </div>
+  </div>
+
+  <div id="statsBar">
+    <div class="stats-top">
+      <span class="stats-total">Total de solicitações: <b id="statsTotal">0</b></span>
+    </div>
+    <div class="stats-strip" id="statsStrip"></div>
+    <div class="stats-legend" id="statsLegend"></div>
+  </div>
 
   <div class="toolbar">
     <input type="text" id="searchInput" placeholder="Buscar por nome, RE ou protocolo...">
@@ -247,6 +311,9 @@
     </select>
     <label class="toolbar-check">
       <input type="checkbox" id="onlyMineCheck"> Só as minhas
+    </label>
+    <label class="toolbar-check">
+      <input type="checkbox" id="onlyStaleCheck"> Só atrasadas
     </label>
     <button class="export-btn" id="exportBtn">Exportar CSV</button>
   </div>
@@ -268,6 +335,10 @@
       <div class="kanban-col-head"><span class="title">Concluído</span><span class="count" id="count-concluido">0</span></div>
       <div class="kanban-col-body" id="col-concluido"></div>
     </div>
+    <div class="kanban-col" data-status="negado">
+      <div class="kanban-col-head"><span class="title">Negado</span><span class="count" id="count-negado">0</span></div>
+      <div class="kanban-col-body" id="col-negado"></div>
+    </div>
   </div>
 </div>
 
@@ -280,7 +351,7 @@
     onAuthStateChanged, signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
-    getFirestore, doc, collection, query, orderBy, onSnapshot, updateDoc, serverTimestamp
+    getFirestore, doc, collection, query, orderBy, onSnapshot, updateDoc, deleteDoc, serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -296,15 +367,17 @@
      ao que está em isAdmin() nas Firestore Rules.
      Esta mesma lista também alimenta o seletor de "responsável". */
   const ADMIN_EMAILS = [
-    "victor.lima@abilitytecnologia.com.br",
+    "rh@suaempresa.com.br",
     "sesmt@suaempresa.com.br"
   ];
 
-  /* dias parado numa mesma etapa (fora de "Concluído") pra marcar como atrasado */
+  /* dias parado numa mesma etapa (fora de "Concluído"/"Negado") pra marcar como atrasado */
   const STALE_DAYS = 3;
 
+  /* ordem sequencial do fluxo principal — "negado" é um desvio, não faz parte da sequência */
   const STATUS_ORDER = ['recebido', 'triagem', 'emissao', 'concluido'];
-  const STATUS_LABEL = { recebido: 'Recebido', triagem: 'Em triagem', emissao: 'Em emissão', concluido: 'Concluído' };
+  const STATUS_LABEL = { recebido: 'Recebido', triagem: 'Em triagem', emissao: 'Em emissão', concluido: 'Concluído', negado: 'Negado' };
+  const STATUS_COLOR = { recebido: '#8a8478', triagem: '#c2172a', emissao: '#b8811d', concluido: '#2f7a49', negado: '#5c1220' };
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -336,6 +409,9 @@
   function avatarHTML(email){
     if(!email) return `<div class="avatar unassigned" title="Sem responsável">–</div>`;
     return `<div class="avatar" style="background:${avatarColor(email)};" title="${email}">${initials(email)}</div>`;
+  }
+  function esc(s){
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
   /* ---------- populando selects de responsável a partir de ADMIN_EMAILS ---------- */
@@ -371,7 +447,7 @@
     totalBadge.classList.remove('hidden');
     topbarRight.innerHTML = `
       <div class="user-info">
-        <span class="user-email">${user.email}</span>
+        <span class="user-email">${esc(user.email)}</span>
         <span class="role-tag">RH / SESMT</span>
         <button class="top-btn" id="logoutBtn">Sair</button>
       </div>`;
@@ -460,6 +536,7 @@
   let allSolicitacoes = [];
   const searchInput = document.getElementById('searchInput');
   const onlyMineCheck = document.getElementById('onlyMineCheck');
+  const onlyStaleCheck = document.getElementById('onlyStaleCheck');
 
   function fmtData(ts){
     if(!ts || !ts.toDate) return '—';
@@ -482,7 +559,7 @@
     return `há ${n} dia${n === 1 ? '' : 's'}`;
   }
   function isStale(d){
-    if(d.status === 'concluido') return false;
+    if(d.status === 'concluido' || d.status === 'negado') return false;
     const dias = diasParado(d);
     return dias !== null && dias >= STALE_DAYS;
   }
@@ -491,6 +568,7 @@
     const termo = searchInput.value.trim().toLowerCase();
     const respFiltro = responsavelFilter.value;
     const soMinhas = onlyMineCheck.checked;
+    const soAtrasadas = onlyStaleCheck.checked;
 
     return allSolicitacoes.filter(d => {
       const matchTermo = !termo ||
@@ -499,37 +577,79 @@
         (d.protocolo || '').toLowerCase().includes(termo);
       const matchResp = !respFiltro || d.responsavel === respFiltro;
       const matchMine = !soMinhas || d.responsavel === currentUserEmail;
-      return matchTermo && matchResp && matchMine;
+      const matchStale = !soAtrasadas || isStale(d);
+      return matchTermo && matchResp && matchMine && matchStale;
     });
+  }
+
+  /* ---------- barra de estatísticas ---------- */
+  function renderStats(){
+    const total = allSolicitacoes.length;
+    document.getElementById('statsTotal').textContent = total;
+    const strip = document.getElementById('statsStrip');
+    const legend = document.getElementById('statsLegend');
+    const statuses = ['recebido','triagem','emissao','concluido','negado'];
+    const counts = {};
+    statuses.forEach(s => counts[s] = allSolicitacoes.filter(d => d.status === s).length);
+
+    strip.innerHTML = total === 0 ? '' : statuses.map(s => {
+      const pct = (counts[s] / total * 100).toFixed(2);
+      if(counts[s] === 0) return '';
+      return `<div class="stats-seg" style="width:${pct}%;background:${STATUS_COLOR[s]};" title="${STATUS_LABEL[s]}: ${counts[s]}"></div>`;
+    }).join('');
+
+    legend.innerHTML = statuses.map(s =>
+      `<span><span class="swatch" style="background:${STATUS_COLOR[s]};"></span>${STATUS_LABEL[s]}: <b>${counts[s]}</b></span>`
+    ).join('');
   }
 
   function cardHTML(d){
     const idx = STATUS_ORDER.indexOf(d.status);
-    const podeVoltar = idx > 0;
-    const podeAvancar = idx < STATUS_ORDER.length - 1;
     const stale = isStale(d);
-    return `
-      <div class="kcard ${stale ? 'stale' : ''}" draggable="true" data-id="${d.id}" data-status="${d.status}">
-        <div class="kcard-top">
-          <div class="proto">${d.protocolo}</div>
-          ${avatarHTML(d.responsavel)}
-        </div>
-        <div class="nome">${d.nome}${d.notasInternas ? ' <span class="note-flag" title="Tem nota interna">✎</span>' : ''}</div>
-        <div class="meta">RE ${d.re} · ${d.telefone || 'sem telefone'}</div>
-        <div class="meta">${fmtData(d.criadoEm)}</div>
-        <span class="motivo-tag">${d.motivo}</span>
-        ${stale ? `<span class="stale-tag">⚠ ${tempoParadoLabel(d)} nesta etapa</span>` : ''}
+    let actionsHTML = '';
+
+    if(d.status === 'negado'){
+      actionsHTML = `
+        <div class="quick-actions">
+          <button data-action="reabrir" data-id="${d.id}">↺ Reabrir</button>
+          <button data-action="detalhes" data-id="${d.id}">Detalhes</button>
+          <button class="danger" data-action="excluir-rapido" data-id="${d.id}">🗑 Excluir</button>
+        </div>`;
+    } else {
+      const podeVoltar = idx > 0;
+      const podeAvancar = idx < STATUS_ORDER.length - 1;
+      actionsHTML = `
         <div class="quick-actions">
           <button data-action="voltar" data-id="${d.id}" ${!podeVoltar ? 'disabled' : ''}>← Voltar</button>
           <button data-action="detalhes" data-id="${d.id}">Detalhes</button>
           <button data-action="avancar" data-id="${d.id}" ${!podeAvancar ? 'disabled' : ''}>Avançar →</button>
+        </div>`;
+    }
+
+    const stamp = d.status === 'concluido' ? `<span class="stamp ok">EMITIDO</span>`
+                : d.status === 'negado' ? `<span class="stamp deny">NEGADO</span>` : '';
+
+    return `
+      <div class="kcard ${stale ? 'stale' : ''}" draggable="true" data-id="${d.id}" data-status="${d.status}">
+        ${stamp}
+        <div class="kcard-top">
+          <div class="proto">${esc(d.protocolo)}</div>
+          ${avatarHTML(d.responsavel)}
         </div>
+        <div class="nome">${esc(d.nome)}${d.notasInternas ? ' <span class="note-flag" title="Tem nota interna">✎</span>' : ''}</div>
+        <div class="meta">RE ${esc(d.re)} · ${esc(d.telefone) || 'sem telefone'}</div>
+        <div class="meta">${fmtData(d.criadoEm)}</div>
+        <span class="motivo-tag">${esc(d.motivo)}</span>
+        ${d.status === 'negado' && d.motivoNegacao ? `<div class="deny-reason">✕ ${esc(d.motivoNegacao)}</div>` : ''}
+        ${stale ? `<span class="stale-tag">⚠ ${tempoParadoLabel(d)} nesta etapa</span>` : ''}
+        ${actionsHTML}
       </div>`;
   }
 
   function renderKanban(){
     const list = getFiltered();
-    STATUS_ORDER.forEach(status => {
+    const statuses = ['recebido','triagem','emissao','concluido','negado'];
+    statuses.forEach(status => {
       const items = list.filter(d => d.status === status)
         .sort((a,b) => {
           const ta = a.criadoEm && a.criadoEm.toDate ? a.criadoEm.toDate().getTime() : 0;
@@ -541,22 +661,36 @@
       col.innerHTML = items.length ? items.map(cardHTML).join('') : `<div class="kanban-col-empty">Nenhuma solicitação aqui</div>`;
     });
     totalBadge.textContent = `${allSolicitacoes.length} no total`;
+    renderStats();
     attachCardEvents();
   }
 
   function renderSkeleton(){
-    STATUS_ORDER.forEach(status => {
+    ['recebido','triagem','emissao','concluido','negado'].forEach(status => {
       document.getElementById(`col-${status}`).innerHTML = `
         <div class="skeleton-card"><div class="skeleton-bar" style="width:50%;"></div><div class="skeleton-bar" style="width:75%;"></div><div class="skeleton-bar" style="width:40%;"></div></div>`;
     });
   }
 
-  async function mudarStatus(id, novoStatus, silencioso){
+  async function mudarStatus(id, novoStatus, extraFields, silencioso){
     try{
-      await updateDoc(doc(db, 'solicitacoes', id), { status: novoStatus, atualizadoEm: serverTimestamp() });
+      await updateDoc(doc(db, 'solicitacoes', id), {
+        status: novoStatus,
+        atualizadoEm: serverTimestamp(),
+        ...(extraFields || {})
+      });
       if(!silencioso) showToast(`Movido para "${STATUS_LABEL[novoStatus]}".`, 'success');
     } catch(err){
       showToast('Erro ao atualizar status: ' + err.message);
+    }
+  }
+
+  async function excluirSolicitacao(id){
+    try{
+      await deleteDoc(doc(db, 'solicitacoes', id));
+      showToast('Solicitação excluída.', 'success');
+    } catch(err){
+      showToast('Erro ao excluir: ' + err.message);
     }
   }
 
@@ -577,10 +711,28 @@
         mudarStatus(id, STATUS_ORDER[novoIdx]);
       });
     });
+    document.querySelectorAll('[data-action="reabrir"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mudarStatus(btn.dataset.id, 'recebido', { motivoNegacao: '' });
+      });
+    });
     document.querySelectorAll('[data-action="detalhes"]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         abrirModal(btn.dataset.id);
+      });
+    });
+    document.querySelectorAll('[data-action="excluir-rapido"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if(btn.dataset.confirming === '1'){
+          excluirSolicitacao(btn.dataset.id);
+        } else {
+          btn.dataset.confirming = '1';
+          btn.textContent = 'Confirmar?';
+          setTimeout(() => { btn.dataset.confirming = '0'; btn.textContent = '🗑 Excluir'; }, 3000);
+        }
       });
     });
   }
@@ -597,21 +749,27 @@
       const id = dragging.dataset.id;
       const novoStatus = colBody.closest('.kanban-col').dataset.status;
       const statusAtual = dragging.dataset.status;
-      if(novoStatus !== statusAtual) mudarStatus(id, novoStatus);
+      if(novoStatus === statusAtual) return;
+      if(novoStatus === 'negado'){
+        abrirModal(id, { forcarStatusNegado: true });
+        return;
+      }
+      mudarStatus(id, novoStatus, novoStatus !== 'negado' ? { motivoNegacao: '' } : {});
     });
   });
 
   searchInput.addEventListener('input', renderKanban);
   responsavelFilter.addEventListener('change', renderKanban);
   onlyMineCheck.addEventListener('change', renderKanban);
+  onlyStaleCheck.addEventListener('change', renderKanban);
 
   document.getElementById('exportBtn').addEventListener('click', () => {
     const list = getFiltered();
     if(list.length === 0){ showToast('Não há dados para exportar com esse filtro.'); return; }
-    const header = ['Protocolo','Nome','RE','Telefone','E-mail','Motivo','Status','Responsável','Notas internas','Enviado em','Última atualização'];
+    const header = ['Protocolo','Nome','RE','Telefone','E-mail','Motivo','Status','Motivo da negação','Responsável','Notas internas','Enviado em','Última atualização'];
     const linhas = list.map(d => [
       d.protocolo, d.nome, d.re, d.telefone || '', d.email || '', d.motivo,
-      STATUS_LABEL[d.status] || d.status, d.responsavel || '', d.notasInternas || '',
+      STATUS_LABEL[d.status] || d.status, d.motivoNegacao || '', d.responsavel || '', d.notasInternas || '',
       fmtData(d.criadoEm), fmtData(d.atualizadoEm)
     ]);
     const csv = [header, ...linhas].map(l => l.map(c => `"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
@@ -626,11 +784,13 @@
   });
 
   /* ============================================================
-     MODAL DE DETALHES — status, responsável, notas internas
+     MODAL DE DETALHES — status, responsável, notas internas,
+     motivo de negação e exclusão
      ============================================================ */
-  function abrirModal(id){
+  function abrirModal(id, opts){
     const d = allSolicitacoes.find(s => s.id === id);
     if(!d) return;
+    const forcarNegado = opts && opts.forcarStatusNegado;
 
     const overlay = document.createElement('div');
     overlay.id = 'modalOverlay';
@@ -638,19 +798,19 @@
       <div class="modal">
         <div class="modal-head">
           <div>
-            <div class="proto">${d.protocolo}</div>
-            <div class="nome">${d.nome}</div>
+            <div class="proto">${esc(d.protocolo)}</div>
+            <div class="nome">${esc(d.nome)}</div>
           </div>
           <button class="modal-close" id="modalCloseBtn">✕</button>
         </div>
         <div class="modal-body">
           <div class="modal-row">
-            <div class="item"><div class="lbl">RE / Matrícula</div><div class="val">${d.re}</div></div>
-            <div class="item"><div class="lbl">Telefone</div><div class="val">${d.telefone || '—'}</div></div>
+            <div class="item"><div class="lbl">RE / Matrícula</div><div class="val">${esc(d.re)}</div></div>
+            <div class="item"><div class="lbl">Telefone</div><div class="val">${esc(d.telefone) || '—'}</div></div>
           </div>
           <div class="modal-row">
-            <div class="item"><div class="lbl">E-mail</div><div class="val">${d.email || '—'}</div></div>
-            <div class="item"><div class="lbl">Motivo</div><div class="val">${d.motivo}</div></div>
+            <div class="item"><div class="lbl">E-mail</div><div class="val">${esc(d.email) || '—'}</div></div>
+            <div class="item"><div class="lbl">Motivo</div><div class="val">${esc(d.motivo)}</div></div>
           </div>
           <div class="modal-row">
             <div class="item"><div class="lbl">Enviado em</div><div class="val">${fmtData(d.criadoEm)}</div></div>
@@ -664,7 +824,13 @@
               <option value="triagem" ${d.status==='triagem'?'selected':''}>Em triagem</option>
               <option value="emissao" ${d.status==='emissao'?'selected':''}>Em emissão</option>
               <option value="concluido" ${d.status==='concluido'?'selected':''}>Concluído</option>
+              <option value="negado" ${(d.status==='negado' || forcarNegado)?'selected':''}>Negado</option>
             </select>
+          </div>
+
+          <div class="modal-field" id="denyReasonField" style="display:none;">
+            <label for="modalMotivoNegacao">Motivo da negação (obrigatório)</label>
+            <textarea id="modalMotivoNegacao" placeholder="Ex: documentação incompleta, aguardando exame X...">${esc(d.motivoNegacao) || ''}</textarea>
           </div>
 
           <div class="modal-field">
@@ -674,26 +840,62 @@
 
           <div class="modal-field">
             <label for="modalNotas">Notas internas (visível só para o RH/SESMT)</label>
-            <textarea id="modalNotas" placeholder="Ex: aguardando documento do colaborador...">${d.notasInternas || ''}</textarea>
+            <textarea id="modalNotas" placeholder="Ex: aguardando documento do colaborador...">${esc(d.notasInternas) || ''}</textarea>
           </div>
 
           <div class="modal-actions">
-            <button class="btn-cancel" id="modalCancelBtn">Cancelar</button>
-            <button class="btn-save" id="modalSaveBtn">Salvar alterações</button>
+            <button class="btn-delete" id="modalDeleteBtn" type="button">🗑 Excluir</button>
+            <div class="modal-actions-right">
+              <button class="btn-cancel" id="modalCancelBtn">Cancelar</button>
+              <button class="btn-save" id="modalSaveBtn">Salvar alterações</button>
+            </div>
           </div>
         </div>
       </div>`;
     document.body.appendChild(overlay);
+
+    const statusSelect = document.getElementById('modalStatus');
+    const denyField = document.getElementById('denyReasonField');
+    function syncDenyField(){
+      denyField.style.display = statusSelect.value === 'negado' ? 'block' : 'none';
+    }
+    statusSelect.addEventListener('change', syncDenyField);
+    syncDenyField();
 
     function fechar(){ overlay.remove(); }
     overlay.addEventListener('click', (e) => { if(e.target === overlay) fechar(); });
     document.getElementById('modalCloseBtn').addEventListener('click', fechar);
     document.getElementById('modalCancelBtn').addEventListener('click', fechar);
 
+    const deleteBtn = document.getElementById('modalDeleteBtn');
+    deleteBtn.addEventListener('click', () => {
+      if(deleteBtn.classList.contains('confirming')){
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = 'Excluindo...';
+        excluirSolicitacao(id).then(fechar);
+      } else {
+        deleteBtn.classList.add('confirming');
+        deleteBtn.textContent = 'Confirmar exclusão?';
+        setTimeout(() => {
+          if(document.body.contains(deleteBtn)){
+            deleteBtn.classList.remove('confirming');
+            deleteBtn.textContent = '🗑 Excluir';
+          }
+        }, 3500);
+      }
+    });
+
     document.getElementById('modalSaveBtn').addEventListener('click', async () => {
-      const novoStatus = document.getElementById('modalStatus').value;
+      const novoStatus = statusSelect.value;
       const novoResponsavel = document.getElementById('modalResponsavel').value;
       const novasNotas = document.getElementById('modalNotas').value.trim();
+      const motivoNegacao = document.getElementById('modalMotivoNegacao').value.trim();
+
+      if(novoStatus === 'negado' && !motivoNegacao){
+        showToast('Informe o motivo da negação antes de salvar.');
+        document.getElementById('modalMotivoNegacao').focus();
+        return;
+      }
 
       const saveBtn = document.getElementById('modalSaveBtn');
       saveBtn.disabled = true;
@@ -705,6 +907,7 @@
           status: novoStatus,
           responsavel: novoResponsavel,
           notasInternas: novasNotas,
+          motivoNegacao: novoStatus === 'negado' ? motivoNegacao : '',
           ...(mudouStatus ? { atualizadoEm: serverTimestamp() } : {})
         });
         showToast('Solicitação atualizada.', 'success');
