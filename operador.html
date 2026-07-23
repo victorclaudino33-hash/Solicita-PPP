@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel RH/SESMT — Portal PPP</title>
+<style>
+  :root{
+    --black:#0c0c0c;
+    --charcoal:#1a1a1a;
+    --charcoal-2:#242424;
+    --gray-mid:#6b6b6b;
+    --gray-line:#3a3a3a;
+    --gray-bg:#e9e9e7;
+    --gray-panel:#f5f5f3;
+    --red:#c2172a;
+    --red-deep:#8e0f1e;
+    --red-glow:#ff4d5e;
+    --white:#f7f7f5;
+    --ok:#3d8a53;
+    --pending:#8a8a8a;
+    --radius:3px;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --display:'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --mono:'IBM Plex Mono', 'Courier New', monospace;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{margin:0;background:var(--gray-bg);font-family:var(--sans);color:var(--black);-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--red);color:#fff;}
+  .hidden{display:none !important;}
+
+  #topbar{
+    background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:space-between;
+    padding:0 20px;height:58px;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:50;
+  }
+  #topbar .brand{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:0.02em;display:flex;align-items:center;gap:9px;}
+  #topbar .brand .dot{width:9px;height:9px;background:var(--red);border-radius:50%;display:inline-block;}
+  #topbar .user-info{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--gray-mid);}
+  #topbar .user-email{color:var(--white);font-weight:500;}
+  #topbar .role-tag{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--red-glow);border:1px solid var(--red);padding:3px 8px;border-radius:var(--radius);}
+  .top-btn{background:transparent;border:1px solid var(--gray-line);color:var(--gray-mid);padding:7px 14px;font-size:12px;border-radius:var(--radius);cursor:pointer;font-family:var(--sans);}
+  .top-btn:hover{border-color:var(--red);color:var(--red-glow);}
+
+  /* ============ LOGIN ============ */
+  #loginScreen{
+    min-height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg, var(--black) 0%, var(--charcoal) 55%, var(--black) 100%);padding:20px;
+  }
+  .login-card{width:100%;max-width:400px;background:var(--charcoal-2);border:1px solid var(--gray-line);border-top:4px solid var(--red);border-radius:var(--radius);padding:34px 30px;color:var(--white);}
+  .login-card h1{font-family:var(--display);font-size:25px;font-weight:700;margin:0 0 4px;}
+  .login-card .sub{font-size:13px;color:var(--gray-mid);margin:0 0 22px;line-height:1.5;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray-mid);margin-bottom:6px;font-weight:600;}
+  .field input{width:100%;padding:11px 12px;border-radius:var(--radius);font-family:var(--sans);font-size:14px;background:var(--black);border:1px solid var(--gray-line);color:var(--white);}
+  .field input:focus{outline:none;border-color:var(--red);}
+  .login-btn{width:100%;background:var(--red);color:#fff;border:none;padding:13px;font-weight:700;font-size:14px;border-radius:var(--radius);cursor:pointer;letter-spacing:0.02em;margin-top:4px;}
+  .login-btn:hover{background:var(--red-deep);}
+  .toggle-mode{text-align:center;margin-top:16px;font-size:13px;color:var(--gray-mid);}
+  .toggle-mode a{color:var(--red-glow);cursor:pointer;text-decoration:none;font-weight:600;}
+  .toggle-mode a:hover{text-decoration:underline;}
+  #loginError, #loginSuccess{font-size:12px;padding:9px 12px;border-radius:var(--radius);margin-bottom:16px;display:none;font-family:var(--mono);}
+  #loginError{background:rgba(194,23,42,0.15);border:1px solid var(--red);color:var(--red-glow);}
+  #loginSuccess{background:rgba(61,138,83,0.15);border:1px solid var(--ok);color:#7fd99a;}
+  .back-to-public{text-align:center;margin-top:16px;}
+  .back-to-public a{color:var(--gray-mid);font-size:12px;cursor:pointer;text-decoration:underline;}
+
+  /* ============ DASHBOARD SHELL ============ */
+  #dashboard{padding:24px 28px 60px;}
+  h2.page-title{font-family:var(--display);font-size:24px;font-weight:700;margin:0 0 4px;color:var(--black);}
+  p.page-sub{font-size:13px;color:var(--gray-mid);margin:0 0 20px;line-height:1.5;}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center;}
+  .toolbar input[type="text"]{flex:1;min-width:200px;padding:10px 12px;border:1px solid #cfcfcc;border-radius:var(--radius);font-family:var(--sans);font-size:13px;background:#fff;}
+  .toolbar input[type="text"]:focus{outline:none;border-color:var(--red);}
+  .toolbar button.export-btn{background:var(--black);color:#fff;border:none;padding:10px 16px;border-radius:var(--radius);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .toolbar button.export-btn:hover{background:var(--charcoal);}
+
+  /* ============ KANBAN ============ */
+  #kanban{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(260px, 1fr));
+    gap:16px;
+    align-items:start;
+  }
+  .kanban-col{
+    background:var(--gray-panel);
+    border:1px solid #d8d8d5;
+    border-radius:var(--radius);
+    display:flex;
+    flex-direction:column;
+    min-height:200px;
+  }
+  .kanban-col-head{
+    padding:14px 16px 12px;
+    border-bottom:2px solid var(--black);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .kanban-col-head .title{font-family:var(--display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:0.02em;}
+  .kanban-col-head .count{
+    font-family:var(--mono);font-size:12px;background:var(--black);color:#fff;
+    padding:2px 8px;border-radius:12px;min-width:20px;text-align:center;
+  }
+  .kanban-col[data-status="recebido"] .kanban-col-head{border-bottom-color:var(--pending);}
+  .kanban-col[data-status="triagem"] .kanban-col-head{border-bottom-color:var(--red);}
+  .kanban-col[data-status="emissao"] .kanban-col-head{border-bottom-color:#c2861a;}
+  .kanban-col[data-status="concluido"] .kanban-col-head{border-bottom-color:var(--ok);}
+
+  .kanban-col-body{
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    flex:1;
+    min-height:80px;
+    transition:background .12s;
+  }
+  .kanban-col-body.drag-over{background:rgba(194,23,42,0.08);}
+  .kanban-col-empty{text-align:center;color:var(--gray-mid);font-size:12px;padding:24px 8px;}
+
+  .kcard{
+    background:#fff;
+    border:1px solid #d8d8d5;
+    border-left:4px solid var(--gray-mid);
+    border-radius:var(--radius);
+    padding:13px 14px;
+    cursor:grab;
+    font-size:13px;
+    box-shadow:0 1px 2px rgba(0,0,0,0.04);
+    transition:box-shadow .12s, transform .12s;
+  }
+  .kcard:hover{box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+  .kcard.dragging{opacity:0.4;}
+  .kanban-col[data-status="recebido"] .kcard{border-left-color:var(--pending);}
+  .kanban-col[data-status="triagem"] .kcard{border-left-color:var(--red);}
+  .kanban-col[data-status="emissao"] .kcard{border-left-color:#c2861a;}
+  .kanban-col[data-status="concluido"] .kcard{border-left-color:var(--ok);}
+
+  .kcard .proto{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--black);margin-bottom:5px;}
+  .kcard .nome{font-weight:600;margin-bottom:3px;}
+  .kcard .meta{color:var(--gray-mid);font-size:11.5px;line-height:1.5;}
+  .kcard .motivo-tag{
+    display:inline-block;margin-top:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:0.03em;
+    color:var(--gray-mid);background:var(--gray-bg);padding:3px 8px;border-radius:10px;
+  }
+  .kcard .quick-actions{display:flex;gap:6px;margin-top:10px;}
+  .kcard .quick-actions button{
+    flex:1;font-size:10.5px;padding:5px 4px;border:1px solid #d8d8d5;background:#fafafa;
+    border-radius:var(--radius);cursor:pointer;color:var(--gray-mid);font-family:var(--sans);
+  }
+  .kcard .quick-actions button:hover{border-color:var(--red);color:var(--red-deep);}
+  .kcard .quick-actions button:disabled{opacity:0.3;cursor:default;}
+  .kcard .quick-actions button:disabled:hover{border-color:#d8d8d5;color:var(--gray-mid);}
+
+  .skeleton-card{background:#fff;border:1px solid #d8d8d5;border-radius:var(--radius);padding:14px;height:78px;}
+  .skeleton-bar{height:10px;background:linear-gradient(90deg,#e2e2df 25%,#ececea 37%,#e2e2df 63%);background-size:400% 100%;border-radius:2px;animation:shimmer 1.4s ease infinite;margin-bottom:8px;}
+  @keyframes shimmer{0%{background-position:100% 50%;}100%{background-position:0 50%;}}
+
+  #toastContainer{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:10px;max-width:340px;}
+  .toast{background:var(--black);color:var(--white);border-left:4px solid var(--red);border-radius:var(--radius);padding:13px 16px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.25);animation:toastIn .2s ease;display:flex;align-items:flex-start;gap:10px;}
+  .toast.success{border-left-color:var(--ok);}
+  .toast .toast-icon{font-family:var(--mono);font-weight:700;}
+  .toast.success .toast-icon{color:#7fd99a;}
+  .toast.error .toast-icon{color:var(--red-glow);}
+  .toast.fade-out{animation:toastOut .25s ease forwards;}
+  @keyframes toastIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+  @keyframes toastOut{to{opacity:0;transform:translateX(20px);}}
+
+  @media (max-width:1000px){
+    #kanban{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    #kanban{grid-template-columns:1fr;}
+    #dashboard{padding:18px 14px 50px;}
+    .toolbar{flex-direction:column;align-items:stretch;}
+    #toastContainer{left:16px;right:16px;max-width:none;bottom:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="brand"><span class="dot"></span>PORTAL PPP · OPERADOR</div>
+  <div id="topbarRight"></div>
+</div>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="loginScreen">
+  <div class="login-card">
+    <h1 id="loginTitle">Acesso RH/SESMT</h1>
+    <p class="sub" id="loginSub">Login restrito à equipe responsável pela triagem e emissão do PPP.</p>
+    <div id="loginError"></div>
+    <div id="loginSuccess"></div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">E-mail corporativo</label>
+        <input type="email" id="loginEmail" required>
+      </div>
+      <div class="field">
+        <label for="loginPass">Senha</label>
+        <input type="password" id="loginPass" required minlength="6">
+      </div>
+      <button type="submit" class="login-btn">Entrar</button>
+    </form>
+
+    <form id="resetForm" class="hidden">
+      <div class="field">
+        <label for="resetEmail">E-mail corporativo</label>
+        <input type="email" id="resetEmail" required>
+      </div>
+      <button type="submit" class="login-btn">Enviar link de redefinição</button>
+    </form>
+
+    <div class="toggle-mode">
+      <span id="toggleText">Esqueceu sua senha?</span> <a id="toggleModeLink">Redefinir senha</a>
+    </div>
+    <div class="back-to-public"><a href="solicitar.html">← Ir para o formulário de solicitação</a></div>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div id="dashboard" class="hidden">
+  <h2 class="page-title">Painel RH / SESMT</h2>
+  <p class="page-sub">Arraste os cards entre as colunas para atualizar o status — ou use os atalhos no rodapé de cada card.</p>
+
+  <div class="toolbar">
+    <input type="text" id="searchInput" placeholder="Buscar por nome, RE ou protocolo...">
+    <button class="export-btn" id="exportBtn">Exportar CSV</button>
+  </div>
+
+  <div id="kanban">
+    <div class="kanban-col" data-status="recebido">
+      <div class="kanban-col-head"><span class="title">Recebido</span><span class="count" id="count-recebido">0</span></div>
+      <div class="kanban-col-body" id="col-recebido"></div>
+    </div>
+    <div class="kanban-col" data-status="triagem">
+      <div class="kanban-col-head"><span class="title">Em triagem</span><span class="count" id="count-triagem">0</span></div>
+      <div class="kanban-col-body" id="col-triagem"></div>
+    </div>
+    <div class="kanban-col" data-status="emissao">
+      <div class="kanban-col-head"><span class="title">Em emissão</span><span class="count" id="count-emissao">0</span></div>
+      <div class="kanban-col-body" id="col-emissao"></div>
+    </div>
+    <div class="kanban-col" data-status="concluido">
+      <div class="kanban-col-head"><span class="title">Concluído</span><span class="count" id="count-concluido">0</span></div>
+      <div class="kanban-col-body" id="col-concluido"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toastContainer"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, signInWithEmailAndPassword, sendPasswordResetEmail,
+    onAuthStateChanged, signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, doc, collection, query, orderBy, onSnapshot, updateDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBVZRTXy30H41lI_4rJn4c9J7xN5pUgt3c",
+    authDomain: "painel-ppp-939f5.firebaseapp.com",
+    projectId: "painel-ppp-939f5",
+    storageBucket: "painel-ppp-939f5.firebasestorage.app",
+    messagingSenderId: "582244799983",
+    appId: "1:582244799983:web:5dfd05022b15b727b0121a"
+  };
+
+  /* Troque pelos e-mails reais do RH/SESMT — precisa ser IDÊNTICO
+     ao que está em isAdmin() nas Firestore Rules. */
+  const ADMIN_EMAILS = [
+    "rh@suaempresa.com.br",
+    "sesmt@suaempresa.com.br"
+  ];
+
+  const STATUS_ORDER = ['recebido', 'triagem', 'emissao', 'concluido'];
+  const STATUS_LABEL = { recebido: 'Recebido', triagem: 'Em triagem', emissao: 'Em emissão', concluido: 'Concluído' };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  /* ---------- toasts ---------- */
+  function showToast(message, type = 'error'){
+    const container = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.innerHTML = `<span class="toast-icon">${type === 'success' ? '✓' : '!'}</span><span>${message}</span>`;
+    container.appendChild(el);
+    setTimeout(() => { el.classList.add('fade-out'); setTimeout(() => el.remove(), 250); }, 4200);
+  }
+
+  /* ---------- navegação de telas ---------- */
+  const loginScreen = document.getElementById('loginScreen');
+  const dashboard = document.getElementById('dashboard');
+  const topbarRight = document.getElementById('topbarRight');
+
+  function showLogin(){
+    loginScreen.classList.remove('hidden');
+    dashboard.classList.add('hidden');
+    topbarRight.innerHTML = '';
+  }
+  function showDashboard(user){
+    loginScreen.classList.add('hidden');
+    dashboard.classList.remove('hidden');
+    topbarRight.innerHTML = `
+      <div class="user-info">
+        <span class="user-email">${user.email}</span>
+        <span class="role-tag">RH / SESMT</span>
+        <button class="top-btn" id="logoutBtn">Sair</button>
+      </div>`;
+    document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
+  }
+
+  /* ---------- login / redefinir senha ---------- */
+  let isReset = false;
+  const loginTitle = document.getElementById('loginTitle');
+  const loginSub = document.getElementById('loginSub');
+  const loginForm = document.getElementById('loginForm');
+  const resetForm = document.getElementById('resetForm');
+  const toggleText = document.getElementById('toggleText');
+  const toggleModeLink = document.getElementById('toggleModeLink');
+  const loginError = document.getElementById('loginError');
+  const loginSuccess = document.getElementById('loginSuccess');
+
+  toggleModeLink.addEventListener('click', () => {
+    isReset = !isReset;
+    loginError.style.display = 'none';
+    loginSuccess.style.display = 'none';
+    if(isReset){
+      loginTitle.textContent = 'Redefinir senha';
+      loginSub.textContent = 'Informe seu e-mail corporativo. Enviaremos um link para você criar uma nova senha.';
+      loginForm.classList.add('hidden');
+      resetForm.classList.remove('hidden');
+      toggleText.textContent = 'Lembrou a senha?';
+      toggleModeLink.textContent = 'Voltar para o login';
+    } else {
+      loginTitle.textContent = 'Acesso RH/SESMT';
+      loginSub.textContent = 'Login restrito à equipe responsável pela triagem e emissão do PPP.';
+      loginForm.classList.remove('hidden');
+      resetForm.classList.add('hidden');
+      toggleText.textContent = 'Esqueceu sua senha?';
+      toggleModeLink.textContent = 'Redefinir senha';
+    }
+  });
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    loginError.style.display = 'none';
+    try{ await signInWithEmailAndPassword(auth, email, pass); }
+    catch(err){ loginError.textContent = traduzErroFirebase(err.code); loginError.style.display = 'block'; }
+  });
+
+  resetForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('resetEmail').value.trim();
+    loginSuccess.style.display = 'none';
+    try{ await sendPasswordResetEmail(auth, email); } catch(err){ /* mensagem genérica abaixo */ }
+    loginSuccess.textContent = 'Se o e-mail estiver cadastrado, um link de redefinição foi enviado.';
+    loginSuccess.style.display = 'block';
+    resetForm.reset();
+  });
+
+  function traduzErroFirebase(code){
+    const map = {
+      'auth/invalid-email': 'E-mail inválido.',
+      'auth/user-not-found': 'Usuário não encontrado.',
+      'auth/wrong-password': 'Senha incorreta.',
+      'auth/invalid-credential': 'E-mail ou senha incorretos.',
+      'auth/too-many-requests': 'Muitas tentativas. Aguarde um instante.'
+    };
+    return map[code] || 'Erro ao autenticar. Tente novamente.';
+  }
+
+  /* ---------- estado de autenticação ---------- */
+  let unsubAdmin = null;
+  onAuthStateChanged(auth, (user) => {
+    if(unsubAdmin){ unsubAdmin(); unsubAdmin = null; }
+    if(user && ADMIN_EMAILS.includes(user.email)){
+      showDashboard(user);
+      watchSolicitacoes();
+    } else if(user){
+      signOut(auth);
+      showToast('Este e-mail não tem acesso ao painel operador.');
+    } else {
+      showLogin();
+    }
+  });
+
+  /* ---------- dados e render do kanban ---------- */
+  let allSolicitacoes = [];
+  const searchInput = document.getElementById('searchInput');
+
+  function fmtData(ts){
+    if(!ts || !ts.toDate) return '—';
+    return ts.toDate().toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  }
+
+  function getFiltered(){
+    const termo = searchInput.value.trim().toLowerCase();
+    if(!termo) return allSolicitacoes;
+    return allSolicitacoes.filter(d =>
+      (d.nome || '').toLowerCase().includes(termo) ||
+      (d.re || '').toLowerCase().includes(termo) ||
+      (d.protocolo || '').toLowerCase().includes(termo)
+    );
+  }
+
+  function cardHTML(d){
+    const idx = STATUS_ORDER.indexOf(d.status);
+    const podeVoltar = idx > 0;
+    const podeAvancar = idx < STATUS_ORDER.length - 1;
+    return `
+      <div class="kcard" draggable="true" data-id="${d.id}" data-status="${d.status}">
+        <div class="proto">${d.protocolo}</div>
+        <div class="nome">${d.nome}</div>
+        <div class="meta">RE ${d.re} · ${d.telefone || 'sem telefone'}${d.email ? ' · ' + d.email : ''}</div>
+        <div class="meta">${fmtData(d.criadoEm)}</div>
+        <span class="motivo-tag">${d.motivo}</span>
+        <div class="quick-actions">
+          <button data-action="voltar" data-id="${d.id}" ${!podeVoltar ? 'disabled' : ''}>← Voltar</button>
+          <button data-action="avancar" data-id="${d.id}" ${!podeAvancar ? 'disabled' : ''}>Avançar →</button>
+        </div>
+      </div>`;
+  }
+
+  function renderKanban(){
+    const list = getFiltered();
+    STATUS_ORDER.forEach(status => {
+      const items = list.filter(d => d.status === status)
+        .sort((a,b) => {
+          const ta = a.criadoEm && a.criadoEm.toDate ? a.criadoEm.toDate().getTime() : 0;
+          const tb = b.criadoEm && b.criadoEm.toDate ? b.criadoEm.toDate().getTime() : 0;
+          return tb - ta;
+        });
+      document.getElementById(`count-${status}`).textContent = items.length;
+      const col = document.getElementById(`col-${status}`);
+      col.innerHTML = items.length
+        ? items.map(cardHTML).join('')
+        : `<div class="kanban-col-empty">Nenhuma solicitação aqui</div>`;
+    });
+    attachCardEvents();
+  }
+
+  function renderSkeleton(){
+    STATUS_ORDER.forEach(status => {
+      const col = document.getElementById(`col-${status}`);
+      col.innerHTML = `
+        <div class="skeleton-card"><div class="skeleton-bar" style="width:50%;"></div><div class="skeleton-bar" style="width:75%;"></div><div class="skeleton-bar" style="width:40%;"></div></div>`;
+    });
+  }
+
+  async function mudarStatus(id, novoStatus){
+    try{
+      await updateDoc(doc(db, 'solicitacoes', id), { status: novoStatus });
+      showToast(`Movido para "${STATUS_LABEL[novoStatus]}".`, 'success');
+    } catch(err){
+      showToast('Erro ao atualizar status: ' + err.message);
+    }
+  }
+
+  function attachCardEvents(){
+    document.querySelectorAll('.kcard').forEach(card => {
+      card.addEventListener('dragstart', () => card.classList.add('dragging'));
+      card.addEventListener('dragend', () => card.classList.remove('dragging'));
+    });
+    document.querySelectorAll('[data-action="avancar"], [data-action="voltar"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const item = allSolicitacoes.find(d => d.id === id);
+        if(!item) return;
+        const idx = STATUS_ORDER.indexOf(item.status);
+        const novoIdx = btn.dataset.action === 'avancar' ? idx + 1 : idx - 1;
+        if(novoIdx < 0 || novoIdx >= STATUS_ORDER.length) return;
+        mudarStatus(id, STATUS_ORDER[novoIdx]);
+      });
+    });
+  }
+
+  /* drag & drop entre colunas */
+  document.querySelectorAll('.kanban-col-body').forEach(colBody => {
+    colBody.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      colBody.classList.add('drag-over');
+    });
+    colBody.addEventListener('dragleave', () => colBody.classList.remove('drag-over'));
+    colBody.addEventListener('drop', (e) => {
+      e.preventDefault();
+      colBody.classList.remove('drag-over');
+      const dragging = document.querySelector('.kcard.dragging');
+      if(!dragging) return;
+      const id = dragging.dataset.id;
+      const novoStatus = colBody.closest('.kanban-col').dataset.status;
+      const statusAtual = dragging.dataset.status;
+      if(novoStatus !== statusAtual) mudarStatus(id, novoStatus);
+    });
+  });
+
+  searchInput.addEventListener('input', renderKanban);
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const list = getFiltered();
+    if(list.length === 0){ showToast('Não há dados para exportar com esse filtro.'); return; }
+    const header = ['Protocolo','Nome','RE','Telefone','E-mail','Motivo','Status','Enviado em'];
+    const linhas = list.map(d => [
+      d.protocolo, d.nome, d.re, d.telefone || '', d.email || '',
+      d.motivo, STATUS_LABEL[d.status] || d.status, fmtData(d.criadoEm)
+    ]);
+    const csv = [header, ...linhas].map(l => l.map(c => `"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `solicitacoes-ppp-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('CSV exportado.', 'success');
+  });
+
+  function watchSolicitacoes(){
+    renderSkeleton();
+    const q = query(collection(db, 'solicitacoes'), orderBy('criadoEm', 'desc'));
+    unsubAdmin = onSnapshot(q, (snap) => {
+      allSolicitacoes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderKanban();
+    }, (err) => {
+      showToast('Erro ao carregar solicitações: ' + err.message);
+    });
+  }
+</script>
+</body>
+</html>

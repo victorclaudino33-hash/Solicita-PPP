@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // O ID do documento É o número do protocolo (ex: "PPP-2026-00001").
+    // Qualquer pessoa pode CRIAR (é o formulário público, sem login).
+    // Qualquer pessoa pode LER um documento específico se souber o protocolo.
+    // Só o RH/SESMT autenticado pode LISTAR tudo ou ATUALIZAR o status.
+    match /solicitacoes/{protocolo} {
+      allow create: if request.resource.data.protocolo == protocolo
+                    && request.resource.data.status == 'recebido';
+      allow get: if true;
+      allow list: if request.auth != null && isAdmin();
+      allow update: if request.auth != null && isAdmin();
+      allow delete: if false;
+    }
+
+    // Contador do protocolo — precisa ser público porque o formulário
+    // sem login também escreve aqui antes de criar a solicitação.
+    match /contadores/{id} {
+      allow read, write: if true;
+    }
+
+    function isAdmin() {
+      return request.auth.token.email in [
+        'rh@suaempresa.com.br',
+        'sesmt@suaempresa.com.br'
+      ];
+    }
+  }
+}
