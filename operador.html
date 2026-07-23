@@ -18,6 +18,7 @@
     --red-glow:#ff4d5e;
     --white:#f7f7f5;
     --ok:#3d8a53;
+    --warn:#c2861a;
     --pending:#8a8a8a;
     --radius:3px;
     --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -38,6 +39,10 @@
   }
   #topbar .brand{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:0.02em;display:flex;align-items:center;gap:9px;}
   #topbar .brand .dot{width:9px;height:9px;background:var(--red);border-radius:50%;display:inline-block;}
+  #topbar .brand .total-badge{
+    font-family:var(--mono);font-size:11px;background:var(--charcoal);border:1px solid var(--gray-line);
+    color:var(--gray-mid);padding:3px 9px;border-radius:12px;margin-left:6px;
+  }
   #topbar .user-info{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--gray-mid);}
   #topbar .user-email{color:var(--white);font-weight:500;}
   #topbar .role-tag{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--red-glow);border:1px solid var(--red);padding:3px 8px;border-radius:var(--radius);}
@@ -54,8 +59,9 @@
   .login-card .sub{font-size:13px;color:var(--gray-mid);margin:0 0 22px;line-height:1.5;}
   .field{margin-bottom:16px;}
   .field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray-mid);margin-bottom:6px;font-weight:600;}
-  .field input{width:100%;padding:11px 12px;border-radius:var(--radius);font-family:var(--sans);font-size:14px;background:var(--black);border:1px solid var(--gray-line);color:var(--white);}
-  .field input:focus{outline:none;border-color:var(--red);}
+  .field input, .field select, .field textarea{width:100%;padding:11px 12px;border-radius:var(--radius);font-family:var(--sans);font-size:14px;}
+  .login-card .field input{background:var(--black);border:1px solid var(--gray-line);color:var(--white);}
+  .login-card .field input:focus{outline:none;border-color:var(--red);}
   .login-btn{width:100%;background:var(--red);color:#fff;border:none;padding:13px;font-weight:700;font-size:14px;border-radius:var(--radius);cursor:pointer;letter-spacing:0.02em;margin-top:4px;}
   .login-btn:hover{background:var(--red-deep);}
   .toggle-mode{text-align:center;margin-top:16px;font-size:13px;color:var(--gray-mid);}
@@ -75,90 +81,97 @@
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center;}
   .toolbar input[type="text"]{flex:1;min-width:200px;padding:10px 12px;border:1px solid #cfcfcc;border-radius:var(--radius);font-family:var(--sans);font-size:13px;background:#fff;}
   .toolbar input[type="text"]:focus{outline:none;border-color:var(--red);}
+  .toolbar select{padding:10px 12px;border:1px solid #cfcfcc;border-radius:var(--radius);font-family:var(--sans);font-size:13px;background:#fff;}
+  .toolbar-check{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-mid);white-space:nowrap;cursor:pointer;user-select:none;}
+  .toolbar-check input{cursor:pointer;}
   .toolbar button.export-btn{background:var(--black);color:#fff;border:none;padding:10px 16px;border-radius:var(--radius);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;}
   .toolbar button.export-btn:hover{background:var(--charcoal);}
 
   /* ============ KANBAN ============ */
-  #kanban{
-    display:grid;
-    grid-template-columns:repeat(4, minmax(260px, 1fr));
-    gap:16px;
-    align-items:start;
-  }
-  .kanban-col{
-    background:var(--gray-panel);
-    border:1px solid #d8d8d5;
-    border-radius:var(--radius);
-    display:flex;
-    flex-direction:column;
-    min-height:200px;
-  }
-  .kanban-col-head{
-    padding:14px 16px 12px;
-    border-bottom:2px solid var(--black);
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
+  #kanban{display:grid;grid-template-columns:repeat(4, minmax(260px, 1fr));gap:16px;align-items:start;}
+  .kanban-col{background:var(--gray-panel);border:1px solid #d8d8d5;border-radius:var(--radius);display:flex;flex-direction:column;min-height:200px;}
+  .kanban-col-head{padding:14px 16px 12px;border-bottom:2px solid var(--black);display:flex;align-items:center;justify-content:space-between;}
   .kanban-col-head .title{font-family:var(--display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:0.02em;}
-  .kanban-col-head .count{
-    font-family:var(--mono);font-size:12px;background:var(--black);color:#fff;
-    padding:2px 8px;border-radius:12px;min-width:20px;text-align:center;
-  }
+  .kanban-col-head .count{font-family:var(--mono);font-size:12px;background:var(--black);color:#fff;padding:2px 8px;border-radius:12px;min-width:20px;text-align:center;}
   .kanban-col[data-status="recebido"] .kanban-col-head{border-bottom-color:var(--pending);}
   .kanban-col[data-status="triagem"] .kanban-col-head{border-bottom-color:var(--red);}
-  .kanban-col[data-status="emissao"] .kanban-col-head{border-bottom-color:#c2861a;}
+  .kanban-col[data-status="emissao"] .kanban-col-head{border-bottom-color:var(--warn);}
   .kanban-col[data-status="concluido"] .kanban-col-head{border-bottom-color:var(--ok);}
 
-  .kanban-col-body{
-    padding:10px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    flex:1;
-    min-height:80px;
-    transition:background .12s;
-  }
+  .kanban-col-body{padding:10px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:80px;transition:background .12s;}
   .kanban-col-body.drag-over{background:rgba(194,23,42,0.08);}
   .kanban-col-empty{text-align:center;color:var(--gray-mid);font-size:12px;padding:24px 8px;}
 
   .kcard{
-    background:#fff;
-    border:1px solid #d8d8d5;
-    border-left:4px solid var(--gray-mid);
-    border-radius:var(--radius);
-    padding:13px 14px;
-    cursor:grab;
-    font-size:13px;
-    box-shadow:0 1px 2px rgba(0,0,0,0.04);
-    transition:box-shadow .12s, transform .12s;
+    background:#fff;border:1px solid #d8d8d5;border-left:4px solid var(--gray-mid);border-radius:var(--radius);
+    padding:13px 14px;cursor:grab;font-size:13px;box-shadow:0 1px 2px rgba(0,0,0,0.04);
+    transition:box-shadow .15s, transform .1s;
   }
-  .kcard:hover{box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+  .kcard:hover{box-shadow:0 5px 16px rgba(0,0,0,0.12);transform:translateY(-1px);}
   .kcard.dragging{opacity:0.4;}
+  .kcard.stale{border-left-color:var(--red) !important;background:#fff9f9;}
   .kanban-col[data-status="recebido"] .kcard{border-left-color:var(--pending);}
   .kanban-col[data-status="triagem"] .kcard{border-left-color:var(--red);}
-  .kanban-col[data-status="emissao"] .kcard{border-left-color:#c2861a;}
+  .kanban-col[data-status="emissao"] .kcard{border-left-color:var(--warn);}
   .kanban-col[data-status="concluido"] .kcard{border-left-color:var(--ok);}
 
-  .kcard .proto{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--black);margin-bottom:5px;}
+  .kcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px;}
+  .kcard .proto{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--black);}
   .kcard .nome{font-weight:600;margin-bottom:3px;}
   .kcard .meta{color:var(--gray-mid);font-size:11.5px;line-height:1.5;}
-  .kcard .motivo-tag{
-    display:inline-block;margin-top:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:0.03em;
-    color:var(--gray-mid);background:var(--gray-bg);padding:3px 8px;border-radius:10px;
-  }
+  .kcard .motivo-tag{display:inline-block;margin-top:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:0.03em;color:var(--gray-mid);background:var(--gray-bg);padding:3px 8px;border-radius:10px;}
+  .kcard .stale-tag{display:inline-flex;align-items:center;gap:4px;margin-top:8px;margin-left:6px;font-size:10.5px;font-weight:700;color:var(--red-deep);}
+  .kcard .note-flag{color:var(--warn);font-size:12px;}
   .kcard .quick-actions{display:flex;gap:6px;margin-top:10px;}
-  .kcard .quick-actions button{
-    flex:1;font-size:10.5px;padding:5px 4px;border:1px solid #d8d8d5;background:#fafafa;
-    border-radius:var(--radius);cursor:pointer;color:var(--gray-mid);font-family:var(--sans);
-  }
+  .kcard .quick-actions button{flex:1;font-size:10.5px;padding:5px 4px;border:1px solid #d8d8d5;background:#fafafa;border-radius:var(--radius);cursor:pointer;color:var(--gray-mid);font-family:var(--sans);}
   .kcard .quick-actions button:hover{border-color:var(--red);color:var(--red-deep);}
   .kcard .quick-actions button:disabled{opacity:0.3;cursor:default;}
   .kcard .quick-actions button:disabled:hover{border-color:#d8d8d5;color:var(--gray-mid);}
 
+  .avatar{
+    width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:10px;font-weight:700;color:#fff;flex-shrink:0;
+  }
+  .avatar.unassigned{background:#d8d8d5;color:var(--gray-mid);}
+
   .skeleton-card{background:#fff;border:1px solid #d8d8d5;border-radius:var(--radius);padding:14px;height:78px;}
   .skeleton-bar{height:10px;background:linear-gradient(90deg,#e2e2df 25%,#ececea 37%,#e2e2df 63%);background-size:400% 100%;border-radius:2px;animation:shimmer 1.4s ease infinite;margin-bottom:8px;}
   @keyframes shimmer{0%{background-position:100% 50%;}100%{background-position:0 50%;}}
+
+  /* ============ MODAL DE DETALHES ============ */
+  #modalOverlay{
+    position:fixed;inset:0;background:rgba(12,12,12,0.55);display:flex;align-items:center;justify-content:center;
+    z-index:200;padding:20px;animation:fadeIn .15s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  .modal{
+    background:#fff;border-radius:var(--radius);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+    border-top:4px solid var(--red);animation:modalIn .18s ease;
+  }
+  @keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(0.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+  .modal-head{padding:22px 24px 14px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #eee;}
+  .modal-head .proto{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--red-deep);}
+  .modal-head .nome{font-family:var(--display);font-size:22px;font-weight:700;margin-top:2px;}
+  .modal-close{background:none;border:none;font-size:20px;color:var(--gray-mid);cursor:pointer;line-height:1;padding:4px;}
+  .modal-close:hover{color:var(--red);}
+  .modal-body{padding:20px 24px;}
+  .modal-row{display:flex;gap:20px;font-size:13px;margin-bottom:14px;}
+  .modal-row .item{flex:1;}
+  .modal-row .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--gray-mid);margin-bottom:3px;font-weight:600;}
+  .modal-row .val{font-weight:500;}
+  .modal-field{margin-bottom:16px;}
+  .modal-field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--gray-mid);margin-bottom:6px;font-weight:600;}
+  .modal-field select, .modal-field textarea{
+    width:100%;padding:10px 12px;border:1px solid #cfcfcc;border-radius:var(--radius);font-family:var(--sans);font-size:13px;
+  }
+  .modal-field textarea{resize:vertical;min-height:80px;}
+  .modal-field select:focus, .modal-field textarea:focus{outline:none;border-color:var(--red);}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:6px;}
+  .modal-actions button{border:none;padding:10px 20px;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;}
+  .btn-save{background:var(--red);color:#fff;}
+  .btn-save:hover{background:var(--red-deep);}
+  .btn-cancel{background:transparent;border:1px solid #d8d8d5 !important;color:var(--gray-mid);}
+  .btn-cancel:hover{border-color:var(--gray-mid) !important;}
 
   #toastContainer{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:10px;max-width:340px;}
   .toast{background:var(--black);color:var(--white);border-left:4px solid var(--red);border-radius:var(--radius);padding:13px 16px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.25);animation:toastIn .2s ease;display:flex;align-items:flex-start;gap:10px;}
@@ -170,21 +183,20 @@
   @keyframes toastIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
   @keyframes toastOut{to{opacity:0;transform:translateX(20px);}}
 
-  @media (max-width:1000px){
-    #kanban{grid-template-columns:1fr 1fr;}
-  }
+  @media (max-width:1000px){ #kanban{grid-template-columns:1fr 1fr;} }
   @media (max-width:640px){
     #kanban{grid-template-columns:1fr;}
     #dashboard{padding:18px 14px 50px;}
     .toolbar{flex-direction:column;align-items:stretch;}
     #toastContainer{left:16px;right:16px;max-width:none;bottom:16px;}
+    .modal-row{flex-direction:column;gap:10px;}
   }
 </style>
 </head>
 <body>
 
 <div id="topbar">
-  <div class="brand"><span class="dot"></span>PORTAL PPP · OPERADOR</div>
+  <div class="brand"><span class="dot"></span>PORTAL PPP · OPERADOR<span class="total-badge hidden" id="totalBadge">0 no total</span></div>
   <div id="topbarRight"></div>
 </div>
 
@@ -226,10 +238,16 @@
 <!-- ===================== DASHBOARD ===================== -->
 <div id="dashboard" class="hidden">
   <h2 class="page-title">Painel RH / SESMT</h2>
-  <p class="page-sub">Arraste os cards entre as colunas para atualizar o status — ou use os atalhos no rodapé de cada card.</p>
+  <p class="page-sub">Arraste os cards entre colunas, ou clique num card para ver detalhes, atribuir responsável e adicionar notas.</p>
 
   <div class="toolbar">
     <input type="text" id="searchInput" placeholder="Buscar por nome, RE ou protocolo...">
+    <select id="responsavelFilter">
+      <option value="">Todos os responsáveis</option>
+    </select>
+    <label class="toolbar-check">
+      <input type="checkbox" id="onlyMineCheck"> Só as minhas
+    </label>
     <button class="export-btn" id="exportBtn">Exportar CSV</button>
   </div>
 
@@ -262,7 +280,7 @@
     onAuthStateChanged, signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
-    getFirestore, doc, collection, query, orderBy, onSnapshot, updateDoc
+    getFirestore, doc, collection, query, orderBy, onSnapshot, updateDoc, serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -275,11 +293,15 @@
   };
 
   /* Troque pelos e-mails reais do RH/SESMT — precisa ser IDÊNTICO
-     ao que está em isAdmin() nas Firestore Rules. */
+     ao que está em isAdmin() nas Firestore Rules.
+     Esta mesma lista também alimenta o seletor de "responsável". */
   const ADMIN_EMAILS = [
     "victor.lima@abilitytecnologia.com.br",
     "sesmt@suaempresa.com.br"
   ];
+
+  /* dias parado numa mesma etapa (fora de "Concluído") pra marcar como atrasado */
+  const STALE_DAYS = 3;
 
   const STATUS_ORDER = ['recebido', 'triagem', 'emissao', 'concluido'];
   const STATUS_LABEL = { recebido: 'Recebido', triagem: 'Em triagem', emissao: 'Em emissão', concluido: 'Concluído' };
@@ -287,6 +309,8 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+
+  let currentUserEmail = null;
 
   /* ---------- toasts ---------- */
   function showToast(message, type = 'error'){
@@ -298,19 +322,53 @@
     setTimeout(() => { el.classList.add('fade-out'); setTimeout(() => el.remove(), 250); }, 4200);
   }
 
+  /* ---------- helpers de responsável (avatar/cor/iniciais) ---------- */
+  const AVATAR_COLORS = ['#c2172a', '#1a1a1a', '#6b6b6b', '#8e0f1e', '#3d3d3d'];
+  function avatarColor(email){
+    let hash = 0;
+    for(let i = 0; i < email.length; i++) hash = email.charCodeAt(i) + ((hash << 5) - hash);
+    return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+  }
+  function initials(email){
+    const nome = email.split('@')[0];
+    return nome.slice(0, 2).toUpperCase();
+  }
+  function avatarHTML(email){
+    if(!email) return `<div class="avatar unassigned" title="Sem responsável">–</div>`;
+    return `<div class="avatar" style="background:${avatarColor(email)};" title="${email}">${initials(email)}</div>`;
+  }
+
+  /* ---------- populando selects de responsável a partir de ADMIN_EMAILS ---------- */
+  function optionsResponsavel(selecionado){
+    let html = `<option value="">Não atribuído</option>`;
+    ADMIN_EMAILS.forEach(e => {
+      html += `<option value="${e}" ${e === selecionado ? 'selected' : ''}>${e}</option>`;
+    });
+    return html;
+  }
+  const responsavelFilter = document.getElementById('responsavelFilter');
+  ADMIN_EMAILS.forEach(e => {
+    const opt = document.createElement('option');
+    opt.value = e; opt.textContent = e;
+    responsavelFilter.appendChild(opt);
+  });
+
   /* ---------- navegação de telas ---------- */
   const loginScreen = document.getElementById('loginScreen');
   const dashboard = document.getElementById('dashboard');
   const topbarRight = document.getElementById('topbarRight');
+  const totalBadge = document.getElementById('totalBadge');
 
   function showLogin(){
     loginScreen.classList.remove('hidden');
     dashboard.classList.add('hidden');
     topbarRight.innerHTML = '';
+    totalBadge.classList.add('hidden');
   }
   function showDashboard(user){
     loginScreen.classList.add('hidden');
     dashboard.classList.remove('hidden');
+    totalBadge.classList.remove('hidden');
     topbarRight.innerHTML = `
       <div class="user-info">
         <span class="user-email">${user.email}</span>
@@ -387,6 +445,7 @@
   onAuthStateChanged(auth, (user) => {
     if(unsubAdmin){ unsubAdmin(); unsubAdmin = null; }
     if(user && ADMIN_EMAILS.includes(user.email)){
+      currentUserEmail = user.email;
       showDashboard(user);
       watchSolicitacoes();
     } else if(user){
@@ -400,35 +459,69 @@
   /* ---------- dados e render do kanban ---------- */
   let allSolicitacoes = [];
   const searchInput = document.getElementById('searchInput');
+  const onlyMineCheck = document.getElementById('onlyMineCheck');
 
   function fmtData(ts){
     if(!ts || !ts.toDate) return '—';
     return ts.toDate().toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
   }
 
+  /* tempo desde a última atualização de status (fallback: criação) */
+  function diasParado(d){
+    const base = (d.atualizadoEm && d.atualizadoEm.toDate) ? d.atualizadoEm.toDate()
+               : (d.criadoEm && d.criadoEm.toDate) ? d.criadoEm.toDate() : null;
+    if(!base) return null;
+    const ms = Date.now() - base.getTime();
+    return ms / (1000 * 60 * 60 * 24);
+  }
+  function tempoParadoLabel(d){
+    const dias = diasParado(d);
+    if(dias === null) return '';
+    if(dias < 1) return 'há poucas horas';
+    const n = Math.floor(dias);
+    return `há ${n} dia${n === 1 ? '' : 's'}`;
+  }
+  function isStale(d){
+    if(d.status === 'concluido') return false;
+    const dias = diasParado(d);
+    return dias !== null && dias >= STALE_DAYS;
+  }
+
   function getFiltered(){
     const termo = searchInput.value.trim().toLowerCase();
-    if(!termo) return allSolicitacoes;
-    return allSolicitacoes.filter(d =>
-      (d.nome || '').toLowerCase().includes(termo) ||
-      (d.re || '').toLowerCase().includes(termo) ||
-      (d.protocolo || '').toLowerCase().includes(termo)
-    );
+    const respFiltro = responsavelFilter.value;
+    const soMinhas = onlyMineCheck.checked;
+
+    return allSolicitacoes.filter(d => {
+      const matchTermo = !termo ||
+        (d.nome || '').toLowerCase().includes(termo) ||
+        (d.re || '').toLowerCase().includes(termo) ||
+        (d.protocolo || '').toLowerCase().includes(termo);
+      const matchResp = !respFiltro || d.responsavel === respFiltro;
+      const matchMine = !soMinhas || d.responsavel === currentUserEmail;
+      return matchTermo && matchResp && matchMine;
+    });
   }
 
   function cardHTML(d){
     const idx = STATUS_ORDER.indexOf(d.status);
     const podeVoltar = idx > 0;
     const podeAvancar = idx < STATUS_ORDER.length - 1;
+    const stale = isStale(d);
     return `
-      <div class="kcard" draggable="true" data-id="${d.id}" data-status="${d.status}">
-        <div class="proto">${d.protocolo}</div>
-        <div class="nome">${d.nome}</div>
-        <div class="meta">RE ${d.re} · ${d.telefone || 'sem telefone'}${d.email ? ' · ' + d.email : ''}</div>
+      <div class="kcard ${stale ? 'stale' : ''}" draggable="true" data-id="${d.id}" data-status="${d.status}">
+        <div class="kcard-top">
+          <div class="proto">${d.protocolo}</div>
+          ${avatarHTML(d.responsavel)}
+        </div>
+        <div class="nome">${d.nome}${d.notasInternas ? ' <span class="note-flag" title="Tem nota interna">✎</span>' : ''}</div>
+        <div class="meta">RE ${d.re} · ${d.telefone || 'sem telefone'}</div>
         <div class="meta">${fmtData(d.criadoEm)}</div>
         <span class="motivo-tag">${d.motivo}</span>
+        ${stale ? `<span class="stale-tag">⚠ ${tempoParadoLabel(d)} nesta etapa</span>` : ''}
         <div class="quick-actions">
           <button data-action="voltar" data-id="${d.id}" ${!podeVoltar ? 'disabled' : ''}>← Voltar</button>
+          <button data-action="detalhes" data-id="${d.id}">Detalhes</button>
           <button data-action="avancar" data-id="${d.id}" ${!podeAvancar ? 'disabled' : ''}>Avançar →</button>
         </div>
       </div>`;
@@ -445,25 +538,23 @@
         });
       document.getElementById(`count-${status}`).textContent = items.length;
       const col = document.getElementById(`col-${status}`);
-      col.innerHTML = items.length
-        ? items.map(cardHTML).join('')
-        : `<div class="kanban-col-empty">Nenhuma solicitação aqui</div>`;
+      col.innerHTML = items.length ? items.map(cardHTML).join('') : `<div class="kanban-col-empty">Nenhuma solicitação aqui</div>`;
     });
+    totalBadge.textContent = `${allSolicitacoes.length} no total`;
     attachCardEvents();
   }
 
   function renderSkeleton(){
     STATUS_ORDER.forEach(status => {
-      const col = document.getElementById(`col-${status}`);
-      col.innerHTML = `
+      document.getElementById(`col-${status}`).innerHTML = `
         <div class="skeleton-card"><div class="skeleton-bar" style="width:50%;"></div><div class="skeleton-bar" style="width:75%;"></div><div class="skeleton-bar" style="width:40%;"></div></div>`;
     });
   }
 
-  async function mudarStatus(id, novoStatus){
+  async function mudarStatus(id, novoStatus, silencioso){
     try{
-      await updateDoc(doc(db, 'solicitacoes', id), { status: novoStatus });
-      showToast(`Movido para "${STATUS_LABEL[novoStatus]}".`, 'success');
+      await updateDoc(doc(db, 'solicitacoes', id), { status: novoStatus, atualizadoEm: serverTimestamp() });
+      if(!silencioso) showToast(`Movido para "${STATUS_LABEL[novoStatus]}".`, 'success');
     } catch(err){
       showToast('Erro ao atualizar status: ' + err.message);
     }
@@ -475,7 +566,8 @@
       card.addEventListener('dragend', () => card.classList.remove('dragging'));
     });
     document.querySelectorAll('[data-action="avancar"], [data-action="voltar"]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const id = btn.dataset.id;
         const item = allSolicitacoes.find(d => d.id === id);
         if(!item) return;
@@ -485,14 +577,17 @@
         mudarStatus(id, STATUS_ORDER[novoIdx]);
       });
     });
+    document.querySelectorAll('[data-action="detalhes"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        abrirModal(btn.dataset.id);
+      });
+    });
   }
 
   /* drag & drop entre colunas */
   document.querySelectorAll('.kanban-col-body').forEach(colBody => {
-    colBody.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      colBody.classList.add('drag-over');
-    });
+    colBody.addEventListener('dragover', (e) => { e.preventDefault(); colBody.classList.add('drag-over'); });
     colBody.addEventListener('dragleave', () => colBody.classList.remove('drag-over'));
     colBody.addEventListener('drop', (e) => {
       e.preventDefault();
@@ -507,14 +602,17 @@
   });
 
   searchInput.addEventListener('input', renderKanban);
+  responsavelFilter.addEventListener('change', renderKanban);
+  onlyMineCheck.addEventListener('change', renderKanban);
 
   document.getElementById('exportBtn').addEventListener('click', () => {
     const list = getFiltered();
     if(list.length === 0){ showToast('Não há dados para exportar com esse filtro.'); return; }
-    const header = ['Protocolo','Nome','RE','Telefone','E-mail','Motivo','Status','Enviado em'];
+    const header = ['Protocolo','Nome','RE','Telefone','E-mail','Motivo','Status','Responsável','Notas internas','Enviado em','Última atualização'];
     const linhas = list.map(d => [
-      d.protocolo, d.nome, d.re, d.telefone || '', d.email || '',
-      d.motivo, STATUS_LABEL[d.status] || d.status, fmtData(d.criadoEm)
+      d.protocolo, d.nome, d.re, d.telefone || '', d.email || '', d.motivo,
+      STATUS_LABEL[d.status] || d.status, d.responsavel || '', d.notasInternas || '',
+      fmtData(d.criadoEm), fmtData(d.atualizadoEm)
     ]);
     const csv = [header, ...linhas].map(l => l.map(c => `"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
@@ -526,6 +624,98 @@
     URL.revokeObjectURL(url);
     showToast('CSV exportado.', 'success');
   });
+
+  /* ============================================================
+     MODAL DE DETALHES — status, responsável, notas internas
+     ============================================================ */
+  function abrirModal(id){
+    const d = allSolicitacoes.find(s => s.id === id);
+    if(!d) return;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'modalOverlay';
+    overlay.innerHTML = `
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <div class="proto">${d.protocolo}</div>
+            <div class="nome">${d.nome}</div>
+          </div>
+          <button class="modal-close" id="modalCloseBtn">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-row">
+            <div class="item"><div class="lbl">RE / Matrícula</div><div class="val">${d.re}</div></div>
+            <div class="item"><div class="lbl">Telefone</div><div class="val">${d.telefone || '—'}</div></div>
+          </div>
+          <div class="modal-row">
+            <div class="item"><div class="lbl">E-mail</div><div class="val">${d.email || '—'}</div></div>
+            <div class="item"><div class="lbl">Motivo</div><div class="val">${d.motivo}</div></div>
+          </div>
+          <div class="modal-row">
+            <div class="item"><div class="lbl">Enviado em</div><div class="val">${fmtData(d.criadoEm)}</div></div>
+            <div class="item"><div class="lbl">Última atualização</div><div class="val">${fmtData(d.atualizadoEm) !== '—' ? fmtData(d.atualizadoEm) : fmtData(d.criadoEm)}</div></div>
+          </div>
+
+          <div class="modal-field">
+            <label for="modalStatus">Status</label>
+            <select id="modalStatus">
+              <option value="recebido" ${d.status==='recebido'?'selected':''}>Recebido</option>
+              <option value="triagem" ${d.status==='triagem'?'selected':''}>Em triagem</option>
+              <option value="emissao" ${d.status==='emissao'?'selected':''}>Em emissão</option>
+              <option value="concluido" ${d.status==='concluido'?'selected':''}>Concluído</option>
+            </select>
+          </div>
+
+          <div class="modal-field">
+            <label for="modalResponsavel">Responsável</label>
+            <select id="modalResponsavel">${optionsResponsavel(d.responsavel)}</select>
+          </div>
+
+          <div class="modal-field">
+            <label for="modalNotas">Notas internas (visível só para o RH/SESMT)</label>
+            <textarea id="modalNotas" placeholder="Ex: aguardando documento do colaborador...">${d.notasInternas || ''}</textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn-cancel" id="modalCancelBtn">Cancelar</button>
+            <button class="btn-save" id="modalSaveBtn">Salvar alterações</button>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    function fechar(){ overlay.remove(); }
+    overlay.addEventListener('click', (e) => { if(e.target === overlay) fechar(); });
+    document.getElementById('modalCloseBtn').addEventListener('click', fechar);
+    document.getElementById('modalCancelBtn').addEventListener('click', fechar);
+
+    document.getElementById('modalSaveBtn').addEventListener('click', async () => {
+      const novoStatus = document.getElementById('modalStatus').value;
+      const novoResponsavel = document.getElementById('modalResponsavel').value;
+      const novasNotas = document.getElementById('modalNotas').value.trim();
+
+      const saveBtn = document.getElementById('modalSaveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Salvando...';
+
+      try{
+        const mudouStatus = novoStatus !== d.status;
+        await updateDoc(doc(db, 'solicitacoes', id), {
+          status: novoStatus,
+          responsavel: novoResponsavel,
+          notasInternas: novasNotas,
+          ...(mudouStatus ? { atualizadoEm: serverTimestamp() } : {})
+        });
+        showToast('Solicitação atualizada.', 'success');
+        fechar();
+      } catch(err){
+        showToast('Erro ao salvar: ' + err.message);
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Salvar alterações';
+      }
+    });
+  }
 
   function watchSolicitacoes(){
     renderSkeleton();
